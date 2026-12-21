@@ -102,6 +102,15 @@ ViaLinkSDK.shared.onDeferredDeepLink { data, error in
 }
 ```
 
+링크에는 값(경로 구간 하나)과 쿼리를 붙일 수 있으며, 두 콜백 모두 `data.params`로 전달합니다.
+
+- **`_dynamic`** — 값: `https://vialink.app/{slug}/{code}/123` → `123` (최대 200자)
+- **`_query`** — 쿼리를 담은 JSON 객체 문자열: `…/{code}?ref=kakao&x=2` → `{"ref":"kakao","x":"2"}`. `fp`, `chooser`, `vl_ct`는 ViaLink가 쓰는 키라서 들어가지 않습니다.
+
+링크 서버가 인앱 브라우저용으로 만드는 커스텀 스킴 URL(`{scheme}://{slug}/{code}[/{값}]?…&fp=…`)도
+`handleURL(_:)`이 같은 방식으로 처리합니다. 앱 자체 딥링크(예: `myapp://profile/123`)에는 `fp`가
+없으므로 `handleURL(_:)`은 `false`를 돌려주고 가로채지 않습니다.
+
 ### 3. Pull API
 
 ```swift

@@ -104,6 +104,17 @@ ViaLinkSDK.shared.onDeferredDeepLink { data, error in
 }
 ```
 
+A link can also carry a value (one extra path segment) and a query string. Both callbacks
+deliver them in `data.params`:
+
+- **`_dynamic`** — the value: `https://vialink.app/{slug}/{code}/123` → `123` (up to 200 characters)
+- **`_query`** — the query as a JSON object string: `…/{code}?ref=kakao&x=2` → `{"ref":"kakao","x":"2"}`. `fp`, `chooser`, and `vl_ct` are reserved by ViaLink and left out.
+
+The custom-scheme URLs the link server builds for in-app browsers
+(`{scheme}://{slug}/{code}[/{value}]?…&fp=…`) go through `handleURL(_:)` the same way. Your
+app's own deep links carry no `fp` (e.g. `myapp://profile/123`), so `handleURL(_:)` returns
+`false` and leaves them to you.
+
 ### 3. Pull API
 
 ```swift

@@ -102,9 +102,9 @@ ViaLinkSDK.shared.onDeferredDeepLink { data, error in
 }
 ```
 
-링크에는 값(경로 구간 하나)과 쿼리를 붙일 수 있으며, 두 콜백 모두 `data.params`로 전달합니다.
+링크에는 값(경로 구간 최대 두 칸)과 쿼리를 붙일 수 있으며, 두 콜백 모두 `data.params`로 전달합니다.
 
-- **`_dynamic`** — 값: `https://vialink.app/{slug}/{code}/123` → `123` (최대 200자)
+- **`_dynamic`** — 값: `https://vialink.app/{slug}/{code}/123` → `123`. 두 칸(`…/{code}/A/B`)이면 `A/B`로 이어서 전달하며, 합쳐서 최대 200자입니다. `data.dynamicValues`로는 칸별 배열 `["A", "B"]`을 받습니다.
 - **`_query`** — 쿼리를 담은 JSON 객체 문자열: `…/{code}?ref=kakao&x=2` → `{"ref":"kakao","x":"2"}`. `fp`, `chooser`, `vl_ct`는 ViaLink가 쓰는 키라서 들어가지 않습니다.
 
 링크 서버가 인앱 브라우저용으로 만드는 커스텀 스킴 URL(`{scheme}://{slug}/{code}[/{값}]?…&fp=…`)도

@@ -104,10 +104,10 @@ ViaLinkSDK.shared.onDeferredDeepLink { data, error in
 }
 ```
 
-A link can also carry a value (one extra path segment) and a query string. Both callbacks
+A link can also carry a value (up to two extra path segments) and a query string. Both callbacks
 deliver them in `data.params`:
 
-- **`_dynamic`** — the value: `https://vialink.app/{slug}/{code}/123` → `123` (up to 200 characters)
+- **`_dynamic`** — the value: `https://vialink.app/{slug}/{code}/123` → `123`. Two segments (`…/{code}/A/B`) arrive joined as `A/B`, up to 200 characters in total. `data.dynamicValues` gives the same value split by segment: `["A", "B"]`.
 - **`_query`** — the query as a JSON object string: `…/{code}?ref=kakao&x=2` → `{"ref":"kakao","x":"2"}`. `fp`, `chooser`, and `vl_ct` are reserved by ViaLink and left out.
 
 The custom-scheme URLs the link server builds for in-app browsers
